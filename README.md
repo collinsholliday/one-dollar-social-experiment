@@ -14,8 +14,16 @@ Set these in Vercel Project Settings → Environment Variables for Production an
 - `STRIPE_WEBHOOK_SECRET` — signing secret for the Stripe webhook endpoint `https://YOUR-DOMAIN/api/webhook`.
 - `UPSTASH_REDIS_REST_URL` — Upstash Redis REST URL.
 - `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis REST token.
+- `STRIPE_PROFILE_ID` — Stripe `profile_` ID used as the MPP network ID.
+- `MPP_API_CALL_AMOUNT` — explicitly chosen USD price for one paid agent API call (minimum $0.50 for card-based Shared Payment Tokens). Leave unset to keep the MPP endpoint disabled.
 
 Create a free Upstash Redis database and copy its REST URL and token. Never put secrets in browser code or commit them to GitHub.
+
+## Machine Payments Protocol (MPP)
+
+A separate `/api/agent-payment` endpoint is scaffolded for Stripe MPP agent payments using Shared Payment Tokens (SPTs). It is deliberately disabled until `STRIPE_PROFILE_ID` and `MPP_API_CALL_AMOUNT` are configured. Set the call price explicitly; the Stripe MPP card minimum is $0.50 USD. This endpoint is separate from the human $1 Checkout flow and does not change its amount or create subscriptions. Stablecoin/Tempo payments are not enabled in this first version.
+
+Stripe's current MPP guide: https://docs.stripe.com/payments/machine/mpp
 
 ## Stripe webhook
 
