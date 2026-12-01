@@ -32,10 +32,10 @@ module.exports = async function handler(req, res) {
       if (session.payment_status === "paid" && session.currency === "usd" && session.amount_total === 100 && session.metadata?.experiment === "one-dollar-social-experiment") {
         const base = redisUrl.replace(/\/$/, "");
         const encodedId = encodeURIComponent("stripe_event_" + event.id);
-        const once = await fetch(base + "/set/" + encodedId + "/1/NX/EX/31536000", { headers: { Authorization: "Bearer " + redisToken } });
-        if (!once.ok) throw new Error("Could not record event id");
-        const result = await once.json();
-        if (result.result === "OK") await redisCommand("/incr/one_dollar_verified_count", redisToken);
+        const script = "if redis.call('SET', KEYS[1], '1', 'NX', 'EX', 31536000) then return redis.call('INCR', 'one_dollar_verified_count') else return tonumber(redis.call('GET', 'one_dollar_verified_count') or '0') end";
+        const once = await fetch(base + "/eval/" + encodeURIComponent(script) + "/1/" + encodedId, { headers: { Authorization: "Bearer " + redisToken } });
+        if (!once.ok) throw new Error("Atomic contribution count failed");
+        await once.json();
       }
     }
     return res.status(200).json({ received: true });
