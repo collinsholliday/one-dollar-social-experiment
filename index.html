@@ -1,46 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A voluntary one-dollar social experiment: can two million people each choose to contribute one dollar?">
-  <meta name="theme-color" content="#111827">
-  <title>2 Million People. $1 Each.</title>
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at top, #253453, #101522 58%); color: #f7f8fc; line-height: 1.6; }
-    main { width: min(100%, 700px); padding: clamp(28px, 6vw, 58px); border: 1px solid #34415b; border-radius: 26px; background: #171f30ee; box-shadow: 0 24px 80px #0006; }
-    .eyebrow { color: #a9bcff; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 16px 0; font-size: clamp(2.6rem, 9vw, 5rem); line-height: .98; letter-spacing: -.055em; }
-    .lead { max-width: 56ch; color: #d7deed; font-size: 1.15rem; }
-    .goal { margin: 30px 0; padding: 22px; border-radius: 18px; background: #25324a; }
-    .goal strong { display: block; font-size: 2rem; letter-spacing: -.03em; }
-    h2 { margin: 28px 0 8px; font-size: 1.25rem; }
-    .handle { margin: 18px 0 12px; padding: 16px; border: 1px dashed #9aadd8; border-radius: 14px; text-align: center; font-size: clamp(1.4rem, 5vw, 1.8rem); font-weight: 850; letter-spacing: .02em; }
-    .note { color: #b8c3d8; font-size: .92rem; }
-    .button { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 999px; background: #d3ddff; color: #121a2b; font-weight: 800; text-decoration: none; }
-    footer { margin-top: 34px; padding-top: 20px; border-top: 1px solid #34415b; color: #b8c3d8; font-size: .86rem; }
-    a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A voluntary $1 social experiment. Two million people. One dollar each.">
+<meta name="theme-color" content="#101522"><title>2 Million People. $1 Each.</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101522;color:#f7f8fc}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#31466f 0,transparent 55%),#101522;line-height:1.55}.wrap{width:min(100% - 32px,900px);margin:auto;padding:48px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#b9c8e6;font-size:.85rem}.pill{border:1px solid #435475;border-radius:999px;padding:6px 11px}.hero{text-align:center;padding:64px 0 38px}.eyebrow{color:#a9bcff;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(3rem,10vw,6.6rem);line-height:.92;letter-spacing:-.07em;margin:18px 0 20px}h1 span{color:#a9bcff}.lead{max-width:620px;margin:auto;color:#d4dced;font-size:clamp(1.05rem,3vw,1.25rem)}.panel{background:#192338;border:1px solid #344665;border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0005;margin:20px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{background:#111b2d;border-radius:16px;padding:18px}.stat small{color:#aab9d3}.stat strong{display:block;font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:-.04em}.bar{height:9px;background:#303e58;border-radius:99px;overflow:hidden;margin:18px 0 8px}.bar>i{display:block;width:0;height:100%;background:linear-gradient(90deg,#879fff,#d4ddff);border-radius:99px}.muted{color:#aebbd1;font-size:.9rem}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.btn{border:0;border-radius:14px;padding:16px 18px;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:54px;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.primary{background:#d3ddff;color:#10192a}.secondary{background:#263653;color:#f5f7ff;border:1px solid #53688f}.btn:disabled{opacity:.6;cursor:wait}.handle{font-size:1.45rem;font-weight:850;letter-spacing:.02em;background:#111b2d;border:1px dashed #7f94c1;border-radius:14px;text-align:center;padding:16px;margin:16px 0 8px}.section-title{font-size:1.35rem;margin:0 0 8px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#111b2d;border-radius:14px;padding:16px}.step b{display:block;margin-bottom:5px}.notice{border-left:3px solid #879fff;padding:10px 14px;background:#111b2d;border-radius:0 10px 10px 0;color:#c5d0e4;font-size:.9rem;margin-top:16px}.toast{min-height:24px;color:#c8d5f5;text-align:center;font-size:.9rem;margin-top:10px}.faq details{border-top:1px solid #344665;padding:14px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#b9c7df;margin-bottom:0}footer{padding:26px 4px 12px;text-align:center;color:#9eabc2;font-size:.82rem}a{color:#c5d2ff}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:620px){.wrap{padding-top:22px}.hero{padding:48px 0 24px}.actions,.steps{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.panel{border-radius:19px}}
+</style>
 </head>
-<body>
+<body><div class="wrap">
+<header class="top"><strong>THE $1 EXPERIMENT</strong><span class="pill">Voluntary participation</span></header>
 <main>
-  <div class="eyebrow">A voluntary social experiment</div>
-  <h1>2 Million<br>People. $1 Each.</h1>
-  <p class="lead">Can two million people each choose to contribute one dollar to one ordinary person? This is a simple public experiment in participation and sharing.</p>
-  <section class="goal" aria-label="Participation goal">
-    <span>Participation goal</span>
-    <strong>2,000,000 people</strong>
-    <span>If every person voluntarily contributes $1, the total would be $2,000,000.</span>
-  </section>
-  <h2>If you'd like to participate</h2>
-  <p>Contributions are entirely voluntary. There is no product, service, prize, or charitable cause being offered in exchange. You can also simply share this page.</p>
-  <div class="handle">$Zoeyspapa2022</div>
-  <p>If you choose to contribute, use the available Chime payment option to send $1 to <strong>$Zoeyspapa2022</strong>. Before confirming, verify that Chime displays the intended recipient. Do not send if the recipient details do not match.</p>
-  <p class="note">This page does not process payments and does not verify the Chime handle or account. Never share passwords, verification codes, or account numbers.</p>
-  <a class="button" href="https://www.chime.com/" target="_blank" rel="noopener noreferrer">Open Chime</a>
-  <footer>Participation is optional. No contribution is required to view or share this page. This is a personal social experiment, not a registered charity or government program.</footer>
-</main>
-</body>
-</html>
+<section class="hero"><div class="eyebrow">A simple social experiment</div><h1>2 Million<br><span>People. $1 Each.</span></h1><p class="lead">Can two million people each choose to contribute one dollar to one ordinary person? No pressure. No prize. Just a simple experiment in participation and sharing.</p></section>
+<section class="panel" aria-label="Experiment progress"><div class="stats"><div class="stat"><small>Verified Stripe contributions</small><strong id="count">—</strong></div><div class="stat"><small>Goal</small><strong>2,000,000</strong></div></div><div class="bar" role="progressbar" aria-label="Verified contribution progress" aria-valuemin="0" aria-valuemax="2000000" aria-valuenow="0"><i id="progress"></i></div><div class="muted" id="status">Connecting to the live payment counter…</div><p class="muted">Only successfully verified Stripe payments are counted. Chime transfers are not included in this automated counter.</p></section>
+<section class="panel"><h2 class="section-title">Participate with $1</h2><p class="muted">Your contribution is a one-time payment of exactly $1 USD. You can also share the experiment without paying.</p><div class="actions"><button class="btn primary" id="pay">Contribute $1 with Stripe ↗</button><button class="btn secondary" id="share">Share this experiment ↗</button></div><div class="toast" id="message" role="status" aria-live="polite"></div><div class="notice">Stripe checkout opens securely on Stripe. The payment is optional and does not create a subscription or recurring charge. A contribution is not a charitable donation and is not tax-deductible.</div></section>
+<section class="panel"><h2 class="section-title">Prefer Chime?</h2><p class="muted">You may send $1 directly using the handle below. Before confirming, verify the recipient shown in Chime. Do not send if the details do not match.</p><div class="handle" id="handle">$Zoeyspapa2022</div><div class="actions"><button class="btn secondary" id="copyHandle">Copy Chime handle</button><a class="btn primary" href="https://www.chime.com/" target="_blank" rel="noopener noreferrer">Open Chime ↗</a></div><p class="muted">Direct Chime transfers are not automatically verified or included in the live counter.</p></section>
+<section class="panel"><h2 class="section-title">How it works</h2><div class="steps"><div class="step"><b>1. Choose</b><span class="muted">Contribute $1 or simply share the page.</span></div><div class="step"><b>2. Confirm</b><span class="muted">Stripe securely processes the one-time payment.</span></div><div class="step"><b>3. Spread it</b><span class="muted">Invite others to decide for themselves.</span></div></div></section>
+<section class="panel faq"><h2 class="section-title">Questions & transparency</h2><details><summary>Is this a charity?</summary><p>No. This is a personal social experiment, not a registered charity, fundraiser for a nonprofit, or government program.</p></details><details><summary>Is payment required?</summary><p>No. Viewing and sharing the page are free. Participation is entirely voluntary.</p></details><details><summary>Is the counter real?</summary><p>The counter displays verified Stripe payment records received by this site's webhook. It does not count page views, button clicks, or unverified Chime transfers.</p></details><details><summary>Are payments recurring?</summary><p>No. The Stripe checkout is configured for a one-time $1 payment, not a subscription.</p></details></section>
+</main><footer>Personal social experiment. Contributions are voluntary and are not tax-deductible charitable donations. Never share passwords, verification codes, or account credentials.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const fmt=n=>Number(n).toLocaleString("en-US");
+async function refresh(){try{const r=await fetch("/api/stats",{cache:"no-store"});if(!r.ok)throw Error("counter unavailable");const d=await r.json();const n=Number(d.count)||0;$("count").textContent=fmt(n);$("progress").style.width=Math.min(100,n/2000000*100)+"%";document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",String(Math.min(n,2000000)));$("status").textContent="Live count · updated "+new Date().toLocaleTimeString();}catch(e){$("count").textContent="Not connected";$("status").textContent="Live counter setup is not complete yet. No estimated or invented totals are shown.";}}
+$("pay").addEventListener("click",async()=>{const b=$("pay");b.disabled=true;b.textContent="Opening secure checkout…";$("message").textContent="";try{const r=await fetch("/api/create-checkout-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});const d=await r.json();if(!r.ok||!d.url)throw Error(d.error||"Checkout is not configured yet.");location.href=d.url;}catch(e){$("message").textContent=e.message;b.disabled=false;b.textContent="Contribute $1 with Stripe ↗";}});
+$("share").addEventListener("click",async()=>{const data={title:document.title,text:"2 Million People. $1 Each. A voluntary social experiment.",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$("message").textContent="Page link copied.";}}catch(e){if(e.name!=="AbortError")$("message").textContent="Could not share automatically. Copy the page address from your browser."; }});
+$("copyHandle").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("handle").textContent);$("message").textContent="Chime handle copied.";}catch(e){$("message").textContent="Select and copy the handle above."; }});
+refresh();setInterval(refresh,30000);
+</script></body></html>
